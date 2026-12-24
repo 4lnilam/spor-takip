@@ -1,8 +1,10 @@
 // Dosyalardan biri her değiştiğinde bu sayıyı artır; telefonlar yeni sürümü böyle alır.
-const VERSION = 4;
+const VERSION = 5;
 const PREFIX = 'spor-takip-';
 const CACHE = PREFIX + VERSION;
-const FILES = ['./', 'index.html', 'style.css', 'logic.js', 'app.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
+const FILES = ['./', 'index.html', 'style.css', 'logic.js', 'app.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png',
+  'fonts/pirata-one-latin.woff2', 'fonts/pirata-one-latin-ext.woff2',
+  'bg/nave.webp', 'bg/exterior.webp', 'bg/rose.webp', 'bg/portal.webp', 'bg/windows.webp'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE)

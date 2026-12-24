@@ -311,11 +311,17 @@ const views = {
 };
 function render() {
   chartData = [];
+  document.body.dataset.scene = tab;
+  document.body.classList.toggle('training', tab === 'workout' && !!(state.active || state.draft));
   $('#view').innerHTML = views[tab]();
   document.querySelectorAll('nav button').forEach(b =>
     b.dataset.tab === tab ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
   if ($('#chart')) readPoint(chartData.length - 1);
 }
+
+/** Sayfa kaydıkça arka plandaki sahne kararır; yazılar rahat okunur. */
+const dimScene = () => document.body.style.setProperty('--light', Math.max(0.3, 1 - scrollY / 350).toFixed(2));
+addEventListener('scroll', dimScene, { passive: true });
 
 /* ---------- Grafik ---------- */
 let chartData = [];
@@ -339,7 +345,7 @@ function chart(d) {
     ${grid.map(v => `<line x1="${C.l}" x2="${C.w - C.r}" y1="${s.y(v)}" y2="${s.y(v)}" stroke="#3a2b57"/><text x="${C.l - 6}" y="${s.y(v) + 4}" text-anchor="end">${v.toLocaleString('tr-TR', { maximumFractionDigits: digits })}</text>`).join('')}
     <line id="cross" y1="${C.t}" y2="${C.h - C.b}" stroke="#b2a6c6"/>
     <polyline points="${pts.map(p => p.join()).join(' ')}" fill="none" stroke="#9a5cf0" stroke-width="2" stroke-linejoin="round"/>
-    ${dots.map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="#9a5cf0" stroke="#110c19" stroke-width="2"/>`).join('')}
+    ${dots.map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="#9a5cf0" stroke="#07040b" stroke-width="2"/>`).join('')}
     ${d.length > 1 ? `<text x="${C.l}" y="${C.h - 6}">${date(d[0].t, SHORT)}</text><text x="${C.w - C.r}" y="${C.h - 6}" text-anchor="end">${date(d[d.length - 1].t, SHORT)}</text>` : ''}
   </svg>`;
 }
