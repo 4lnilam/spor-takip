@@ -1,5 +1,5 @@
 // Dosyalardan biri her değiştiğinde bu sayıyı artır; telefonlar yeni sürümü böyle alır.
-const VERSION = 3;
+const VERSION = 4;
 const PREFIX = 'spor-takip-';
 const CACHE = PREFIX + VERSION;
 const FILES = ['./', 'index.html', 'style.css', 'logic.js', 'app.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];

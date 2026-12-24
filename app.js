@@ -336,10 +336,10 @@ function chart(d) {
   const grid = [0, .5, 1].map(f => s.y0 + f * (s.y1 - s.y0)), digits = s.y1 >= 1000 ? 0 : 1;
   const dots = d.length > 30 ? pts.slice(-1) : pts;
   return `<svg id="chart" viewBox="0 0 ${C.w} ${C.h}" role="img" aria-label="Zamana göre gelişim grafiği">
-    ${grid.map(v => `<line x1="${C.l}" x2="${C.w - C.r}" y1="${s.y(v)}" y2="${s.y(v)}" stroke="#2c2225"/><text x="${C.l - 6}" y="${s.y(v) + 4}" text-anchor="end">${v.toLocaleString('tr-TR', { maximumFractionDigits: digits })}</text>`).join('')}
-    <line id="cross" y1="${C.t}" y2="${C.h - C.b}" stroke="#b3a5a8"/>
-    <polyline points="${pts.map(p => p.join()).join(' ')}" fill="none" stroke="#e5303c" stroke-width="2" stroke-linejoin="round"/>
-    ${dots.map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="#e5303c" stroke="#141012" stroke-width="2"/>`).join('')}
+    ${grid.map(v => `<line x1="${C.l}" x2="${C.w - C.r}" y1="${s.y(v)}" y2="${s.y(v)}" stroke="#3a2b57"/><text x="${C.l - 6}" y="${s.y(v) + 4}" text-anchor="end">${v.toLocaleString('tr-TR', { maximumFractionDigits: digits })}</text>`).join('')}
+    <line id="cross" y1="${C.t}" y2="${C.h - C.b}" stroke="#b2a6c6"/>
+    <polyline points="${pts.map(p => p.join()).join(' ')}" fill="none" stroke="#9a5cf0" stroke-width="2" stroke-linejoin="round"/>
+    ${dots.map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="#9a5cf0" stroke="#110c19" stroke-width="2"/>`).join('')}
     ${d.length > 1 ? `<text x="${C.l}" y="${C.h - 6}">${date(d[0].t, SHORT)}</text><text x="${C.w - C.r}" y="${C.h - 6}" text-anchor="end">${date(d[d.length - 1].t, SHORT)}</text>` : ''}
   </svg>`;
 }
