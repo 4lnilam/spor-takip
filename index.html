@@ -33,8 +33,14 @@
   <div id="picker-list"></div>
 </dialog>
 
+<dialog id="sheet">
+  <header><h2 id="sheet-title"></h2><button data-act="sheet-close" class="ghost">Kapat</button></header>
+  <div id="sheet-body"></div>
+</dialog>
+
 <input id="import-file" type="file" accept=".json,application/json" hidden>
-<div id="toast" role="status"></div>
+<div id="toast" popover="manual" role="status"></div>
+<script src="logic.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
